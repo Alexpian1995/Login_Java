@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atracciones</title>
+  <link rel="stylesheet" href="/estilos.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f4f4f9;
+    }
+    nav {
+      background-color: #333;
+      overflow: hidden;
+    }
+    nav a {
+      float: left;
+      display: block;
+      color: white;
+      text-align: center;
+      padding: 14px 16px;
+      text-decoration: none;
+    }
+    nav a:hover {
+      background-color: #575757;
+    }
+    .active {
+      background-color: #4CAF50;
+    }
+    #content {
+      padding: 20px;
+    }
+    .atracciones-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+    .atracciones-lista {
+      display: flex;
+      flex-wrap: wrap;
+      list-style-type: none;
+      padding: 0;
+      margin: 0;
+      width: 100%;
+      gap: 20px;
+    }
+    .atracciones-lista li {
+      background-color: white;
+      border-radius: 8px;
+      padding: 15px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      flex: 1 1 calc(33.33% - 20px); /* 3 tarjetas por fila */
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+    }
+    .atracciones-lista li h3 {
+      margin: 0 0 10px;
+      font-size: 18px;
+      color: #333;
+    }
+    .atracciones-lista li p {
+      margin: 5px 0;
+      font-size: 14px;
+      color: #666;
+    }
+    .atracciones-lista li button {
+      margin-top: auto;
+      padding: 8px;
+      font-size: 14px;
+      color: white;
+      background-color: #4CAF50;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+    .atracciones-lista li button:hover {
+      background-color: #45a049;
+    }
+    .form-container {
+      background-color: white;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 600px;
+      margin: 0 auto;
+      box-sizing: border-box;
+    }
+    .form-container h2 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 20px;
+    }
+    .form-container input,
+    .form-container textarea,
+    .form-container select {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 5px;
+      border: 1px solid #ddd;
+      box-sizing: border-box;
+      font-size: 14px;
+      background-color: #f9f9f9;
+    }
+    .form-container button {
+      width: 100%;
+      padding: 12px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+    .form-container button:hover {
+      background-color: #45a049;
+    }
+    /* Estilo para atracciones no disponibles */
+.atracciones-lista li.no-disponible {
+  background-color: #f8d7da; /* Color de fondo rojo suave */
+  border: 1px solid #f5c6cb;  /* Borde rojo suave */
+}
+
+/* Estilo para atracciones en mantenimiento */
+.atracciones-lista li.en-mantenimiento {
+  background-color: #fff3cd; /* Color de fondo amarillo suave */
+  border: 1px solid #ffeeba;  /* Borde amarillo suave */
+}
+
+/* Estilo para atracciones disponibles */
+.atracciones-lista li {
+  background-color: white;
+  border-radius: 8px;
+  padding: 15px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  flex: 1 1 calc(33.33% - 20px);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+  </style>
+</head>
+<body>
+
+<!-- Navbar moderno con Bootstrap 5 -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#" th:href="@{/}">Registro e Inicio</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown"
+            aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNavDropdown">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link" th:href="@{/clientes}">Clientes</a>
+
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" th:href="@{/atracciones}">Atracciones</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" th:href="@{/empleados}">Empleados</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" th:href="@{/mantenimiento}">Mantenimiento</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" th:href="@{/tiquetes}">Tiquete</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" th:href="@{/reportes}">Reportes</a>
+        </li>
+      </ul>
+
+      <form th:action="@{/logout}" method="post" style="margin: 0; padding: 0;">
+        <button type="submit" class="btn btn-light btn-sm" style="color: black; padding: 0.15rem 0.5rem; line-height: 1; border: 1px solid #ccc;">
+          Cerrar Sesión
+        </button>
+      </form>
+
+
+
+    </div>
+  </div>
+</nav>
+
+<!-- Contenido -->
+<div id="content">
+  <h2>Mantenimiento</h2>
+
+  <!-- Lista de mantenimientos -->
+  <div class="atracciones-container">
+    <h3>Lista de Mantenimientos</h3>
+    <ul class="atracciones-lista" id="mantenimiento-lista">
+      <!-- Aquí se agregarán los mantenimientos dinámicamente -->
+    </ul>
+  </div>
+
+  <!-- Formulario de edición (oculto por defecto) -->
+  <div class="form-container" id="form-container" style="display: none;">
+    <h3>Editar Mantenimiento</h3>
+    <form id="form-editar-mantenimiento">
+      <input type="hidden" id="id" />
+      <div>
+        <label for="atraccion">Atracción</label>
+        <input type="text" id="atraccion" disabled />
+      </div>
+      <div>
+        <label for="empleado">Empleado</label>
+        <input type="text" id="empleado" disabled />
+      </div>
+      <div>
+        <label for="fechaInicio">Fecha Inicio</label>
+        <input type="datetime-local" id="fechaInicio" required />
+      </div>
+      <div>
+        <label for="fechaFin">Fecha Fin</label>
+        <input type="datetime-local" id="fechaFin" />
+      </div>
+      <div>
+        <label for="descripcion">Descripción</label>
+        <textarea id="descripcion" required></textarea>
+      </div>
+      <div>
+        <label for="estado">Estado</label>
+        <select id="estado">
+          <option value="En Proceso">En Proceso</option>
+          <option value="Pendiente">Pendiente</option>
+          <option value="Finalizado">Finalizado</option>
+        </select>
+      </div>
+      <button type="submit">Guardar Cambios</button>
+      <button type="button" id="cancelar-editar">Cancelar</button>
+    </form>
+  </div>
+</div>
+
+<script>
+  // Definir la URL base de la API
+  const API_BASE_URL = 'http://localhost:8080';
+
+  // Función para cargar y mostrar los mantenimientos
+  $(document).ready(function() {
+    cargarMantenimientos();
+
+    // Función para cargar los mantenimientos
+    // Función para cargar los mantenimientos
+function cargarMantenimientos() {
+  $.ajax({
+    url: `${API_BASE_URL}/api/mantenimiento`,  // Cambia la URL según sea necesario
+    method: 'GET',
+    success: function(data) {
+      $('#mantenimiento-lista').empty();
+      data.forEach(function(mantenimiento) {
+        // Asegúrate de que 'atraccion' y 'empleado' no sean null antes de acceder a 'nombre'
+        const atraccionNombre = mantenimiento.atraccion ? mantenimiento.atraccion.nombre : 'N/A';
+        const empleadoNombre = mantenimiento.empleado ? mantenimiento.empleado.nombre : 'N/A';
+
+        // Verifica si el estado es "Pendiente" y muestra una alerta
+        if (mantenimiento.estado === "Pendiente") {
+          alert(`Mantenimiento pendiente para la atracción: ${atraccionNombre}`);
+        }
+
+        $('#mantenimiento-lista').append(`
+          <li>
+            <h3>Atracción: ${atraccionNombre}</h3>
+            <p><strong>Empleado:</strong> ${empleadoNombre}</p>
+            <p><strong>Fecha de Inicio:</strong> ${mantenimiento.fechaInicio}</p>
+            <p><strong>Estado:</strong> ${mantenimiento.estado}</p>
+            <button onclick="editarMantenimiento(${mantenimiento.id})">Editar</button>
+          </li>
+        `);
+      });
+    },
+    error: function() {
+      alert("Error al cargar los mantenimientos.");
+    }
+  });
+}
+
+
+    // Función para editar mantenimiento
+    window.editarMantenimiento = function(id) {
+      $.ajax({
+        url: `${API_BASE_URL}/api/mantenimiento/${id}`,
+        method: 'GET',
+        success: function(mantenimiento) {
+          console.log('Datos recibidos:', mantenimiento);
+
+          // Almacenar los datos completos
+          $('#id').val(mantenimiento.id);
+
+          // Guardar los datos de la atracción
+          $('#atraccion')
+            .val(mantenimiento.atraccion.nombre)
+            .data('id', mantenimiento.atraccion.id);
+
+          // Guardar los datos del empleado
+          $('#empleado')
+            .val(mantenimiento.empleado.nombre)
+            .data('id', mantenimiento.empleado.id);
+
+          $('#fechaInicio').val(mantenimiento.fechaInicio);
+          $('#fechaFin').val(mantenimiento.fechaFin);
+          $('#descripcion').val(mantenimiento.descripcion);
+          $('#estado').val(mantenimiento.estado);
+
+          $('#form-container').show();
+        },
+        error: function(xhr, status, error) {
+          console.error('Error al cargar:', error);
+          alert("Error al cargar los datos del mantenimiento.");
+        }
+      });
+    };
+
+    // Cancelar edición
+    $('#cancelar-editar').click(function() {
+      $('#form-container').hide();
+      $('#content').show();
+    });
+
+    // Enviar el formulario de edición
+    $('#form-editar-mantenimiento').submit(function(event) {
+      event.preventDefault();
+
+      const mantenimiento = {
+        id: parseInt($('#id').val()),
+        atraccion: {
+          id: parseInt($('#atraccion').data('id')),
+          nombre: $('#atraccion').val()
+        },
+        empleado: {
+          id: parseInt($('#empleado').data('id')),
+          nombre: $('#empleado').val()
+        },
+        fechaInicio: $('#fechaInicio').val(),
+        fechaFin: $('#fechaFin').val(),
+        descripcion: $('#descripcion').val(),
+        estado: $('#estado').val()
+      };
+
+      console.log('Datos a enviar:', mantenimiento);
+
+      $.ajax({
+        url: `${API_BASE_URL}/api/mantenimiento/${mantenimiento.id}`,
+        method: 'PUT',
+        contentType: 'application/json',
+        data: JSON.stringify(mantenimiento),
+        success: function(response) {
+          console.log('Respuesta exitosa:', response);
+          alert("Mantenimiento actualizado con éxito.");
+          cargarMantenimientos();
+          $('#form-container').hide();
+          $('#content').show();
+        },
+        error: function(xhr, status, error) {
+          console.error('Error completo:', {
+            status: xhr.status,
+            response: xhr.responseText,
+            error: error
+          });
+          alert(`Error al actualizar el mantenimiento: ${xhr.responseText}`);
+        }
+      });
+    });
+  });
+</script>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

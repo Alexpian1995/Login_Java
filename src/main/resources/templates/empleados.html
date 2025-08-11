@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Gestión de Clientes</title>
+  <link rel="stylesheet" href="/estilos.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #f4f4f9;
+    }
+
+    nav {
+        background-color: #333;
+        overflow: hidden;
+    }
+
+    nav a {
+        float: left;
+        display: block;
+        color: white;
+        text-align: center;
+        padding: 14px 16px;
+        text-decoration: none;
+    }
+
+    nav a:hover {
+        background-color: #575757;
+    }
+
+    .active {
+        background-color: #4CAF50;
+    }
+
+    #content {
+        padding: 20px;
+        max-width: 1200px;
+        margin: auto;
+    }
+
+    .form-container {
+        background-color: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        margin-bottom: 30px;
+    }
+
+    .form-container h2 {
+        margin: 0 0 20px;
+        color: #333;
+        font-size: 22px;
+        text-align: center;
+    }
+
+    .form-container label {
+        font-size: 14px;
+        color: #555;
+    }
+
+    .form-container input,
+    .form-container select,
+    .form-container button {
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0 15px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        box-sizing: border-box;
+    }
+
+    .form-container button {
+        background-color: #4CAF50;
+        color: white;
+        border: none;
+        cursor: pointer;
+        font-size: 16px;
+        transition: background-color 0.3s;
+    }
+
+    .form-container button:hover {
+        background-color: #45a049;
+    }
+
+    .atracciones-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        justify-content: center;
+    }
+
+    .atracciones-lista {
+        display: flex;
+        flex-wrap: wrap;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        gap: 20px;
+        justify-content: center;
+    }
+
+    .atracciones-lista li {
+        background-color: white;
+        border-radius: 8px;
+        padding: 15px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        flex: 1 1 calc(45% - 20px); /* Ajuste para 2 columnas */
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .atracciones-lista li h3 {
+        margin: 0 0 10px;
+        font-size: 18px;
+        color: #333;
+    }
+
+    .atracciones-lista li p {
+        margin: 5px 0;
+        font-size: 14px;
+        color: #666;
+    }
+
+    /* Contenedor de botones Editar y Eliminar */
+    .button-container {
+        display: flex;
+        gap: 10px; /* Espacio entre los botones */
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .atracciones-lista li button {
+        padding: 8px;
+        font-size: 14px;
+        color: white;
+        background-color: #4CAF50;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background-color 0.3s;
+    }
+
+    .atracciones-lista li button:hover {
+        background-color: #45a049;
+    }
+
+    .atracciones-lista li button:nth-child(2) {
+        background-color: #e74c3c;
+    }
+
+    .atracciones-lista li button:nth-child(2):hover {
+        background-color: #c0392b;
+    }
+
+    @media (max-width: 768px) {
+        .atracciones-lista li {
+            flex: 1 1 calc(100% - 20px); /* Ajuste a una columna en pantallas pequeñas */
+        }
+    }
+  </style>
+</head>
+<body>
+<!-- Navbar moderno con Bootstrap 5 -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#" th:href="@{/}">Registro e Inicio</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown"
+            aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNavDropdown">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link" th:href="@{/clientes}">Clientes</a>
+
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" th:href="@{/atracciones}">Atracciones</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" th:href="@{/empleados}">Empleados</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" th:href="@{/mantenimiento}">Mantenimiento</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" th:href="@{/tiquetes}">Tiquete</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" th:href="@{/reportes}">Reportes</a>
+        </li>
+      </ul>
+
+      <form th:action="@{/logout}" method="post" style="margin: 0; padding: 0;">
+        <button type="submit" class="btn btn-light btn-sm" style="color: black; padding: 0.15rem 0.5rem; line-height: 1; border: 1px solid #ccc;">
+          Cerrar Sesión
+        </button>
+      </form>
+
+
+
+    </div>
+  </div>
+</nav>
+
+<br>
+<br>
+
+<div id="content">
+  <!-- Formulario para agregar o editar empleados -->
+  <div class="form-container">
+    <h2 id="form-title">Agregar Empleado</h2>
+    <input type="hidden" id="employee-id">
+    <label for="nombre">Nombre</label>
+    <input type="text" id="nombre" placeholder="Nombre completo">
+    <label for="rol">Rol</label>
+    <select id="rol">
+      <option value="ADMINISTRATIVO">Administrativo</option>
+      <option value="LOGISTICA">Logística</option>
+      <option value="PUBLICIDAD">Publicidad</option>
+      <option value="OPERADOR">Operador</option>
+      <option value="MANTENIMIENTO">Mantenimiento</option>
+    </select>
+    <label for="documento">Documento</label>
+    <input type="text" id="documento" placeholder="Número de documento">
+    <label for="telefono">Teléfono</label>
+    <input type="text" id="telefono" placeholder="Teléfono">
+    <label for="correo">Correo</label>
+    <input type="email" id="correo" placeholder="Correo electrónico">
+    <label for="horario">Horario</label>
+    <input type="text" id="horario" placeholder="Horario">
+    <button id="save-button">Guardar</button>
+  </div>
+
+  <!-- Lista de empleados -->
+  <div class="atracciones-container">
+    <ul class="atracciones-lista" id="employee-list"></ul>
+  </div>
+</div>
+
+<script>
+  const apiUrl = "http://localhost:8080/api/empleados";
+
+  $(document).ready(() => {
+      loadEmployees();
+
+      $("#save-button").click(() => {
+          const id = $("#employee-id").val();
+          const employee = {
+              nombre: $("#nombre").val(),
+              rol: $("#rol").val(),
+              documento: $("#documento").val(),
+              telefono: $("#telefono").val(),
+              correo: $("#correo").val(),
+              horario: $("#horario").val()
+          };
+          if (id) {
+              updateEmployee(id, employee);
+          } else {
+              createEmployee(employee);
+          }
+      });
+  });
+
+  function loadEmployees() {
+      $.get(apiUrl, (employees) => {
+          $("#employee-list").empty();
+          employees.forEach((employee) => {
+              $("#employee-list").append(`
+                  <li>
+                      <h3>${employee.nombre}</h3>
+                      <p><b>Rol:</b> ${employee.rol}</p>
+                      <p><b>Documento:</b> ${employee.documento}</p>
+                      <p><b>Teléfono:</b> ${employee.telefono}</p>
+                      <p><b>Correo:</b> ${employee.correo}</p>
+                      <p><b>Horario:</b> ${employee.horario}</p>
+                      <div class="button-container">
+                          <button onclick="editEmployee(${employee.id})">Editar</button>
+                          <button onclick="deleteEmployee(${employee.id})">Eliminar</button>
+                      </div>
+                  </li>
+              `);
+          });
+      });
+  }
+
+  function createEmployee(employee) {
+      $.post(apiUrl, employee, () => {
+          alert("Empleado agregado");
+          loadEmployees();
+          resetForm();
+      });
+  }
+
+  function editEmployee(id) {
+      $.get(`${apiUrl}/${id}`, (employee) => {
+          $("#form-title").text("Editar Empleado");
+          $("#employee-id").val(employee.id);
+          $("#nombre").val(employee.nombre);
+          $("#rol").val(employee.rol);
+          $("#documento").val(employee.documento);
+          $("#telefono").val(employee.telefono);
+          $("#correo").val(employee.correo);
+          $("#horario").val(employee.horario);
+      });
+  }
+
+  function updateEmployee(id, employee) {
+      $.ajax({
+          url: `${apiUrl}/${id}`,
+          type: "PUT",
+          contentType: "application/json",
+          data: JSON.stringify(employee),
+          success: () => {
+              alert("Empleado actualizado");
+              loadEmployees();
+              resetForm();
+          }
+      });
+  }
+
+  function deleteEmployee(id) {
+      if (confirm("¿Estás seguro de que quieres eliminar este empleado?")) {
+          $.ajax({
+              url: `${apiUrl}/${id}`,
+              type: "DELETE",
+              success: () => {
+                  alert("Empleado eliminado");
+                  loadEmployees();
+              }
+          });
+      }
+  }
+
+  function resetForm() {
+      $("#form-title").text("Agregar Empleado");
+      $("#employee-id").val("");
+      $("#nombre").val("");
+      $("#rol").val("ADMINISTRATIVO");
+      $("#documento").val("");
+      $("#telefono").val("");
+      $("#correo").val("");
+      $("#horario").val("");
+  }
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

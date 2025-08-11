@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reportes</title>
+    <link rel="stylesheet" href="/estilos.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        body {
+          font-family: Arial, sans-serif;
+          margin: 0;
+          padding: 0;
+          background-color: #f4f4f9;
+        }
+        nav {
+          background-color: #333;
+          overflow: hidden;
+        }
+        nav a {
+          float: left;
+          display: block;
+          color: white;
+          text-align: center;
+          padding: 14px 16px;
+          text-decoration: none;
+        }
+        nav a:hover {
+          background-color: #575757;
+        }
+        .active {
+          background-color: #4CAF50;
+        }
+        #content {
+          padding: 20px;
+        }
+        .atracciones-container {
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: space-between;
+          margin-bottom: 20px;
+        }
+        .atracciones-lista {
+          display: flex;
+          flex-wrap: wrap;
+          list-style-type: none;
+          padding: 0;
+          margin: 0;
+          width: 100%;
+          gap: 20px;
+        }
+        .atracciones-lista li {
+          background-color: white;
+          border-radius: 8px;
+          padding: 15px;
+          box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+          flex: 1 1 calc(33.33% - 20px); /* 3 tarjetas por fila */
+          box-sizing: border-box;
+          display: flex;
+          flex-direction: column;
+        }
+        .atracciones-lista li h3 {
+          margin: 0 0 10px;
+          font-size: 18px;
+          color: #333;
+        }
+        .atracciones-lista li p {
+          margin: 5px 0;
+          font-size: 14px;
+          color: #666;
+        }
+        .atracciones-lista li button {
+          margin-top: auto;
+          padding: 8px;
+          font-size: 14px;
+          color: white;
+          background-color: #4CAF50;
+          border: none;
+          border-radius: 5px;
+          cursor: pointer;
+          transition: background-color 0.3s;
+        }
+        .atracciones-lista li button:hover {
+          background-color: #45a049;
+        }
+        .form-container {
+          background-color: white;
+          border-radius: 8px;
+          padding: 20px;
+          box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+          width: 100%;
+          max-width: 600px;
+          margin: 0 auto;
+          box-sizing: border-box;
+        }
+        .form-container h2 {
+          text-align: center;
+          color: #333;
+          margin-bottom: 20px;
+        }
+        .form-container input,
+        .form-container textarea,
+        .form-container select {
+          width: 100%;
+          padding: 10px;
+          margin: 8px 0;
+          border-radius: 5px;
+          border: 1px solid #ddd;
+          box-sizing: border-box;
+          font-size: 14px;
+          background-color: #f9f9f9;
+        }
+        .form-container button {
+          width: 100%;
+          padding: 12px;
+          background-color: #4CAF50;
+          color: white;
+          border: none;
+          border-radius: 5px;
+          font-size: 16px;
+          cursor: pointer;
+          transition: background-color 0.3s;
+        }
+        .form-container button:hover {
+          background-color: #45a049;
+        }
+        /* Estilo para atracciones no disponibles */
+    .atracciones-lista li.no-disponible {
+      background-color: #f8d7da; /* Color de fondo rojo suave */
+      border: 1px solid #f5c6cb;  /* Borde rojo suave */
+    }
+
+    /* Estilo para atracciones en mantenimiento */
+    .atracciones-lista li.en-mantenimiento {
+      background-color: #fff3cd; /* Color de fondo amarillo suave */
+      border: 1px solid #ffeeba;  /* Borde amarillo suave */
+    }
+
+    /* Estilo para atracciones disponibles */
+    .atracciones-lista li {
+      background-color: white;
+      border-radius: 8px;
+      padding: 15px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      flex: 1 1 calc(33.33% - 20px);
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+    }
+
+    </style>
+</head>
+<body>
+
+<!-- Navbar moderno con Bootstrap 5 -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#" th:href="@{/}">Registro e Inicio</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown"
+                aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNavDropdown">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/clientes}">Clientes</a>
+
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/atracciones}">Atracciones</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/empleados}">Empleados</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/mantenimiento}">Mantenimiento</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/tiquetes}">Tiquete</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/reportes}">Reportes</a>
+                </li>
+            </ul>
+
+            <form th:action="@{/logout}" method="post" style="margin: 0; padding: 0;">
+                <button type="submit" class="btn btn-light btn-sm" style="color: black; padding: 0.15rem 0.5rem; line-height: 1; border: 1px solid #ccc;">
+                    Cerrar Sesión
+                </button>
+            </form>
+
+
+
+        </div>
+    </div>
+</nav>
+
+<h1>Cantidad Total de Personas Ingresadas en el Parque de Diversiones</h1>
+<p id="totalClientes">Cargando cantidad de clientes...</p> <!-- Aquí mostramos la cantidad de clientes -->
+
+<h1>Clientes más Frecuentes</h1>
+<table id="clientesDuplicadosTable">
+    <thead>
+    <tr>
+        <th>Nombre</th>
+        <th>Documento</th>
+        <th>Frecuencia de Visitas</th>
+    </tr>
+    </thead>
+    <tbody></tbody>
+</table>
+
+<h1>Atracciones Más Ingresadas</h1>
+<canvas id="graficoMasIngresadas" width="400" height="200"></canvas> <!-- Gráfico para atracciones más ingresadas -->
+
+<h1>Atracciones Menos Ingresadas</h1>
+<canvas id="graficoMenosIngresadas" width="400" height="200"></canvas> <!-- Gráfico para atracciones menos ingresadas -->
+
+<script>
+    $(document).ready(function() {
+      // Cargar la cantidad total de clientes
+      $.get("http://localhost:8080/api/reportes/personasRegistradas", function(data) {
+        $("#totalClientes").text("Total de clientes registrados: " + data.totalClientes);
+      });
+
+      // Cargar los clientes frecuentes
+      $.get("http://localhost:8080/api/reportes/clientesDuplicados", function(data) {
+        data.forEach(function(cliente) {
+          var fila = "<tr>" +
+            "<td>" + cliente.nombre + "</td>" +
+            "<td>" + cliente.documento + "</td>" +
+            "<td>" + cliente.frecuenciaVisitas + "</td>" +
+            "</tr>";
+          $("#clientesDuplicadosTable tbody").append(fila);
+        });
+      });
+
+      // Cargar las atracciones más ingresadas
+      $.get("http://localhost:8080/api/reportes/atraccionesMasIngresadas", function(data) {
+        let atraccionesMas = [];
+        let visitasMas = [];
+        data.forEach(function(atraccion) {
+          // Para el gráfico
+          atraccionesMas.push(atraccion[0]);
+          visitasMas.push(atraccion[1]);
+        });
+
+        // Crear gráfico de barras para las atracciones más ingresadas
+        var ctxMas = document.getElementById('graficoMasIngresadas').getContext('2d');
+        new Chart(ctxMas, {
+          type: 'bar',
+          data: {
+            labels: atraccionesMas,
+            datasets: [{
+              label: 'Cantidad de Visitas',
+              data: visitasMas,
+              backgroundColor: 'rgba(54, 162, 235, 0.6)',
+              borderColor: 'rgba(54, 162, 235, 1)',
+              borderWidth: 1
+            }]
+          },
+          options: {
+            responsive: true,
+            scales: {
+              y: {
+                beginAtZero: true
+              }
+            }
+          }
+        });
+      });
+
+      // Cargar las atracciones menos ingresadas
+      $.get("http://localhost:8080/api/reportes/atraccionesMenosIngresadas", function(data) {
+        let atraccionesMenos = [];
+        let visitasMenos = [];
+        data.forEach(function(atraccion) {
+          // Para el gráfico
+          atraccionesMenos.push(atraccion[0]);
+          visitasMenos.push(atraccion[1]);
+        });
+
+        // Crear gráfico de barras para las atracciones menos ingresadas
+        var ctxMenos = document.getElementById('graficoMenosIngresadas').getContext('2d');
+        new Chart(ctxMenos, {
+          type: 'bar',
+          data: {
+            labels: atraccionesMenos,
+            datasets: [{
+              label: 'Cantidad de Visitas',
+              data: visitasMenos,
+              backgroundColor: 'rgba(255, 99, 132, 0.6)',
+              borderColor: 'rgba(255, 99, 132, 1)',
+              borderWidth: 1
+            }]
+          },
+          options: {
+            responsive: true,
+            scales: {
+              y: {
+                beginAtZero: true
+              }
+            }
+          }
+        });
+      });
+    });
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atracciones</title>
+    <link rel="stylesheet" href="/estilos.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        body {
+          font-family: Arial, sans-serif;
+          margin: 0;
+          padding: 0;
+          background-color: #f4f4f9;
+        }
+        nav {
+          background-color: #333;
+          overflow: hidden;
+        }
+        nav a {
+          float: left;
+          display: block;
+          color: white;
+          text-align: center;
+          padding: 14px 16px;
+          text-decoration: none;
+        }
+        nav a:hover {
+          background-color: #575757;
+        }
+        .active {
+          background-color: #4CAF50;
+        }
+        #content {
+          padding: 20px;
+        }
+        .atracciones-container {
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: space-between;
+          margin-bottom: 20px;
+        }
+        .atracciones-lista {
+          display: flex;
+          flex-wrap: wrap;
+          list-style-type: none;
+          padding: 0;
+          margin: 0;
+          width: 100%;
+          gap: 20px;
+        }
+        .atracciones-lista li {
+          background-color: white;
+          border-radius: 8px;
+          padding: 15px;
+          box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+          flex: 1 1 calc(33.33% - 20px); /* 3 tarjetas por fila */
+          box-sizing: border-box;
+          display: flex;
+          flex-direction: column;
+        }
+        .atracciones-lista li h3 {
+          margin: 0 0 10px;
+          font-size: 18px;
+          color: #333;
+        }
+        .atracciones-lista li p {
+          margin: 5px 0;
+          font-size: 14px;
+          color: #666;
+        }
+        .atracciones-lista li button {
+          margin-top: auto;
+          padding: 8px;
+          font-size: 14px;
+          color: white;
+          background-color: #4CAF50;
+          border: none;
+          border-radius: 5px;
+          cursor: pointer;
+          transition: background-color 0.3s;
+        }
+        .atracciones-lista li button:hover {
+          background-color: #45a049;
+        }
+        .form-container {
+          background-color: white;
+          border-radius: 8px;
+          padding: 20px;
+          box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+          width: 100%;
+          max-width: 600px;
+          margin: 0 auto;
+          box-sizing: border-box;
+        }
+        .form-container h2 {
+          text-align: center;
+          color: #333;
+          margin-bottom: 20px;
+        }
+        .form-container input,
+        .form-container textarea,
+        .form-container select {
+          width: 100%;
+          padding: 10px;
+          margin: 8px 0;
+          border-radius: 5px;
+          border: 1px solid #ddd;
+          box-sizing: border-box;
+          font-size: 14px;
+          background-color: #f9f9f9;
+        }
+        .form-container button {
+          width: 100%;
+          padding: 12px;
+          background-color: #4CAF50;
+          color: white;
+          border: none;
+          border-radius: 5px;
+          font-size: 16px;
+          cursor: pointer;
+          transition: background-color 0.3s;
+        }
+        .form-container button:hover {
+          background-color: #45a049;
+        }
+        /* Estilo para atracciones no disponibles */
+    .atracciones-lista li.no-disponible {
+      background-color: #f8d7da; /* Color de fondo rojo suave */
+      border: 1px solid #f5c6cb;  /* Borde rojo suave */
+    }
+
+    /* Estilo para atracciones en mantenimiento */
+    .atracciones-lista li.en-mantenimiento {
+      background-color: #fff3cd; /* Color de fondo amarillo suave */
+      border: 1px solid #ffeeba;  /* Borde amarillo suave */
+    }
+
+    /* Estilo para atracciones disponibles */
+    .atracciones-lista li {
+      background-color: white;
+      border-radius: 8px;
+      padding: 15px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      flex: 1 1 calc(33.33% - 20px);
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+    }
+
+    </style>
+</head>
+<body>
+
+<!-- Navbar moderno con Bootstrap 5 -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#" th:href="@{/}">Registro e Inicio</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown"
+                aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNavDropdown">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/clientes}">Clientes</a>
+
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/atracciones}">Atracciones</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/empleados}">Empleados</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/mantenimiento}">Mantenimiento</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/tiquetes}">Tiquete</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/reportes}">Reportes</a>
+                </li>
+            </ul>
+
+            <form th:action="@{/logout}" method="post" style="margin: 0; padding: 0;">
+                <button type="submit" class="btn btn-light btn-sm" style="color: black; padding: 0.15rem 0.5rem; line-height: 1; border: 1px solid #ccc;">
+                    Cerrar Sesión
+                </button>
+            </form>
+
+
+
+        </div>
+    </div>
+</nav>
+<br>
+<br>
+
+
+<div id="content">
+    <!-- Sección de Atracciones -->
+    <div id="atracciones" class="seccion">
+        <h1>Atracciones</h1>
+        <div class="atracciones-container">
+            <ul id="atraccionesLista" class="atracciones-lista">
+                <!-- Las atracciones se cargarán aquí -->
+            </ul>
+        </div>
+
+        <!-- Formulario para agregar o actualizar una atracción -->
+        <div class="form-container">
+            <h2 id="formTitle">Agregar Atracción</h2>
+            <div class="form-group">
+                <label for="nombre">Nombre de la Atracción</label>
+                <input type="text" id="nombre" placeholder="Nombre de la atracción">
+            </div>
+            <div class="form-group">
+                <label for="descripcion">Descripción</label>
+                <textarea id="descripcion" placeholder="Descripción de la atracción"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="clasificacion">Clasificación</label>
+                <input type="text" id="clasificacion" placeholder="Clasificación">
+            </div>
+            <div class="form-group">
+                <label for="estado">Estado</label>
+                <select id="estado">
+                    <option value="disponible">Disponible</option>
+                    <option value="mantenimiento">Mantenimiento</option>
+                    <option value="no disponible">No disponible</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="altura_minima">Altura mínima (m)</label>
+                <input type="number" id="altura_minima" placeholder="Altura mínima">
+            </div>
+            <div class="form-group">
+                <label for="capacidad_maxima">Capacidad máxima</label>
+                <input type="number" id="capacidad_maxima" placeholder="Capacidad máxima">
+            </div>
+            <button id="agregarBtn" onclick="agregarAtraccion()">Agregar</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Función para mostrar las atracciones
+  // Función para mostrar las atracciones
+  function mostrarAtracciones() {
+    $.get("http://localhost:8080/api/atracciones")
+      .done(function (atracciones) {
+        const listaAtracciones = $("#atraccionesLista");
+        listaAtracciones.empty(); // Limpiar la lista antes de agregar las atracciones
+
+        atracciones.forEach(function (atraccion) {
+          // Verificar el estado de la atracción y agregar la clase correspondiente
+          let claseEstado = "";
+          if (atraccion.estado === "no disponible") {
+            claseEstado = "no-disponible";
+          } else if (atraccion.estado === "mantenimiento") {
+            claseEstado = "en-mantenimiento";
+          }
+
+          const listaItem = `
+            <li id="atraccion-${atraccion.id}" class="${claseEstado}">
+              <h3>${atraccion.nombre}</h3>
+              <p>Descripción: ${atraccion.descripcion || 'No disponible'}</p>
+              <p>Clasificación: ${atraccion.clasificacion || 'No disponible'}</p>
+              <p>Estado: ${atraccion.estado}</p>
+              <p>Altura mínima: ${atraccion.alturaMinima || 'No disponible'} cm</p>
+              <p>Capacidad máxima: ${atraccion.capacidadMaxima}</p>
+              <button onclick="editarAtraccion(${atraccion.id})">Editar</button>
+              <button onclick="eliminarAtraccion(${atraccion.id})">Eliminar</button>
+            </li>`;
+          listaAtracciones.append(listaItem);
+        });
+      })
+      .fail(function () {
+        alert("Error al obtener las atracciones.");
+      });
+  }
+
+
+  // Función para agregar una atracción
+  function agregarAtraccion() {
+    // Validación básica de los datos
+    if (!$("#nombre").val()) {
+      alert("Por favor, ingrese un nombre para la atracción.");
+      return;
+    }
+
+    const nuevaAtraccion = {
+      nombre: $('#nombre').val(),
+      descripcion: $('#descripcion').val(),
+      clasificacion: $('#clasificacion').val(),
+      estado: $('#estado').val(),
+      alturaMinima: $('#altura_minima').val(),
+      capacidadMaxima: $('#capacidad_maxima').val()
+    };
+
+    // Log para verificar los datos que se envían
+    console.log("Datos a enviar:", nuevaAtraccion);
+
+    $.ajax({
+      url: "http://localhost:8080/api/atracciones",
+      type: "POST",
+      contentType: "application/json",
+      data: JSON.stringify(nuevaAtraccion),
+      success: function() {
+        alert("Atracción agregada con éxito");
+        mostrarAtracciones();
+        limpiarFormulario();
+      },
+      error: function(jqXHR, textStatus, errorThrown) {
+        console.error("Error al agregar atracción:", jqXHR, textStatus, errorThrown);
+        alert("Ocurrió un error al agregar la atracción. Por favor, intente nuevamente.");
+      }
+    });
+  }
+
+
+    // Función para editar una atracción
+    function editarAtraccion(id) {
+      $.get("http://localhost:8080/api/atracciones/" + id)
+        .done(function (atraccion) {
+          $('#nombre').val(atraccion.nombre);
+          $('#descripcion').val(atraccion.descripcion);
+          $('#clasificacion').val(atraccion.clasificacion);
+          $('#estado').val(atraccion.estado);
+          $('#altura_minima').val(atraccion.alturaMinima);
+          $('#capacidad_maxima').val(atraccion.capacidadMaxima);
+
+          $('#formTitle').text('Editar Atracción');
+          $('#agregarBtn').text('Actualizar');
+          $('#agregarBtn').attr('onclick', 'guardarCambios(' + id + ')');
+        })
+        .fail(function () {
+          alert("Error al obtener los datos de la atracción.");
+        });
+    }
+
+    // Función para guardar los cambios de la atracción editada
+    function guardarCambios(id) {
+      const atraccionActualizada = {
+        nombre: $('#nombre').val(),
+        descripcion: $('#descripcion').val(),
+        clasificacion: $('#clasificacion').val(),
+        estado: $('#estado').val(),
+        alturaMinima: $('#altura_minima').val(),
+        capacidadMaxima: $('#capacidad_maxima').val()
+      };
+
+      $.ajax({
+        url: "http://localhost:8080/api/atracciones/" + id,
+        type: "PUT",
+        contentType: "application/json",
+        data: JSON.stringify(atraccionActualizada),
+        success: function () {
+          alert("Atracción actualizada con éxito");
+          mostrarAtracciones();
+          $('#formTitle').text('Agregar Atracción');
+          $('#agregarBtn').text('Agregar');
+          $('#agregarBtn').attr('onclick', 'agregarAtraccion()');
+          limpiarFormulario();
+        },
+        error: function () {
+          alert("Error al actualizar la atracción.");
+        }
+      });
+    }
+
+    // Función para eliminar una atracción
+    function eliminarAtraccion(id) {
+      if (confirm("¿Estás seguro de eliminar esta atracción?")) {
+        $.ajax({
+          url: `http://localhost:8080/api/atracciones/${id}`,
+          type: 'DELETE',
+          success: function () {
+            alert("Atracción eliminada correctamente.");
+            $(`#atraccion-${id}`).remove();
+          },
+          error: function () {
+            alert("Error al eliminar la atracción.");
+          }
+        });
+      }
+    }
+
+    // Función para limpiar el formulario
+    function limpiarFormulario() {
+      $('#nombre').val('');
+      $('#descripcion').val('');
+      $('#clasificacion').val('');
+      $('#estado').val('disponible');
+      $('#altura_minima').val('');
+      $('#capacidad_maxima').val('');
+    }
+
+    // Cuando el documento esté listo, mostrar las atracciones
+    $(document).ready(function () {
+      mostrarAtracciones();
+    });
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

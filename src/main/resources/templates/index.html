@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #f8f9fa;
+    }
+
+    .card-hover:hover {
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.15);
+      transform: scale(1.02);
+      transition: 0.3s ease-in-out;
+    }
+
+    .navbar-brand {
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand" href="#">Parque de Diversiones Salitre Magico</a>
+    <div class="collapse navbar-collapse">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <form th:action="@{/logout}" method="post">
+            <button class="btn btn-outline-light btn-sm">Cerrar Sesión</button>
+          </form>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container text-center mt-5">
+  <h1 class="mb-3">Bienvenido, <span sec:authentication="principal.username"></span> 🎉</h1>
+  <p class="text-muted">Panel principal del sistema</p>
+
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 mt-4">
+    <div class="col">
+      <a href="#" th:href="@{/clientes}" class="text-decoration-none text-dark">
+        <div class="card card-hover shadow-sm">
+          <div class="card-body text-center">
+            <i class="bi bi-people-fill fs-1 text-primary"></i>
+            <h5 class="card-title mt-2">Clientes</h5>
+            <p class="card-text text-muted">Gestión de visitantes del parque</p>
+          </div>
+        </div>
+      </a>
+    </div>
+    <div class="col">
+      <a href="#" th:href="@{/atracciones}" class="text-decoration-none text-dark">
+        <div class="card card-hover shadow-sm">
+          <div class="card-body text-center">
+            <i class="bi bi-map-fill fs-1 text-success"></i>
+            <h5 class="card-title mt-2">Atracciones</h5>
+            <p class="card-text text-muted">Administrar atracciones y zonas</p>
+          </div>
+        </div>
+      </a>
+    </div>
+    <div class="col">
+      <a href="#" th:href="@{/empleados}" class="text-decoration-none text-dark">
+        <div class="card card-hover shadow-sm">
+          <div class="card-body text-center">
+            <i class="bi bi-person-badge-fill fs-1 text-info"></i>
+            <h5 class="card-title mt-2">Empleados</h5>
+            <p class="card-text text-muted">Control del personal operativo</p>
+          </div>
+        </div>
+      </a>
+    </div>
+    <div class="col">
+      <a href="#" th:href="@{/reportes}" class="text-decoration-none text-dark">
+        <div class="card card-hover shadow-sm">
+          <div class="card-body text-center">
+            <i class="bi bi-bar-chart-fill fs-1 text-warning"></i>
+            <h5 class="card-title mt-2">Reportes</h5>
+            <p class="card-text text-muted">Resumenes y estadísticas del sistema</p>
+          </div>
+        </div>
+      </a>
+    </div>
+    <div class="col">
+      <a href="#" th:href="@{/tiquetes}" class="text-decoration-none text-dark">
+        <div class="card card-hover shadow-sm">
+          <div class="card-body text-center">
+            <i class="bi bi-ticket-perforated-fill fs-1 text-danger"></i>
+            <h5 class="card-title mt-2">Tiquetes</h5>
+            <p class="card-text text-muted">Venta y gestión de entradas</p>
+          </div>
+        </div>
+      </a>
+    </div>
+    <div class="col">
+      <a href="#" th:href="@{/mantenimiento}" class="text-decoration-none text-dark">
+        <div class="card card-hover shadow-sm">
+          <div class="card-body text-center">
+            <i class="bi bi-tools fs-1 text-secondary"></i>
+            <h5 class="card-title mt-2">Mantenimiento</h5>
+            <p class="card-text text-muted">Gestión de reparaciones y chequeos</p>
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- Bootstrap 5 JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
